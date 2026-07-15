@@ -1,0 +1,31 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "windows"]
+}
+
+model User {
+  id        String      @id @default(uuid())
+  email     String      @unique
+  name      String
+  password  String
+  role      String      @default("user") // "admin" | "user"
+  createdAt DateTime    @default(now())
+  posts     Procedure[]
+}
+
+model Procedure {
+  id         String   @id @default(uuid())
+  title      String
+  content    String
+  area       String
+  technology String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  authorId   String
+  author     User     @relation(fields: [authorId], references: [id])
+}
